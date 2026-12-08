@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darina Helart · Packshooter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: a case study in one 1180px column. Hero text over a full-width film, then a two-column reel of real renders with their exact settings, a grid of controls, a production band, and my own contributions. */
+  :root {
+    --bg: #eef0ee;           /* cool studio grey, a touch of green */
+    --panel: #ffffff;
+    --ink: #15181a;
+    --ink-2: #464c50;
+    --ink-3: #6f767a;
+    --line: #d7dbd8;
+    --accent: #0e6a6c;        /* deep teal, the colour of a selected gizmo */
+    --accent-soft: #d5e7e5;
+    --film: #0d0f10;          /* frame behind every video, both themes */
+    --sun-a: #f3c873; --sun-b: #e88a4f; --sun-c: #3b3f63;
+    --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121516; --panel: #1a1e20; --ink: #ecefed; --ink-2: #b9c0bf; --ink-3: #8b9493;
+      --line: #2a3032; --accent: #6cc3bd; --accent-soft: #19393a; --film: #050606;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121516; --panel: #1a1e20; --ink: #ecefed; --ink-2: #b9c0bf; --ink-3: #8b9493;
+    --line: #2a3032; --accent: #6cc3bd; --accent-soft: #19393a; --film: #050606;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  @media (min-width: 760px) { .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); } }
+  h1, h2, h3, p, ul, figure { margin: 0; }
+  h1, h2, h3 { font-family: var(--display); color: var(--ink); text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; max-width: 17ch; }
+  h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.08; letter-spacing: -0.022em; font-weight: 600; max-width: 24ch; }
+  h3 { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; }
+  p { max-width: 64ch; color: var(--ink-2); }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .spec { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  section { padding-block: clamp(48px, 8vw, 96px); border-top: 1px solid var(--line); }
+  .section-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 4vw, 48px); }
+
+  /* Top bar */
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-block: 22px; }
+  .name { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+  .nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+  .nav a { color: var(--ink-2); text-decoration: none; }
+  .nav a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero { display: grid; gap: 28px; padding-block: clamp(24px, 5vw, 56px) clamp(40px, 6vw, 72px); }
+  .hero-grid { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.35fr 1fr; align-items: end; } }
+  .lede { font-size: clamp(17px, 1.6vw, 19px); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .facts div { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; min-width: 0; }
+  .facts div:nth-child(odd) { padding-right: 16px; }
+  .facts dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .facts dd { margin: 0; font-size: 15px; color: var(--ink); }
+
+  /* Film frames */
+  .film { position: relative; background: var(--film); border-radius: 14px; overflow: hidden; max-width: 100%; }
+  .film video, .film img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .r169 { aspect-ratio: 16 / 9; }
+  .r11 { aspect-ratio: 1 / 1; }
+  .r169q { aspect-ratio: 16 / 9; }
+  .tag { position: absolute; left: 12px; top: 12px; padding: 4px 8px; border-radius: 6px; background: rgba(10, 12, 13, 0.72); color: #f2f4f3; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* Sun course: the daylight setting of four clips, drawn as the real 08:00 to 20:00 range */
+  .sun { display: grid; gap: 6px; }
+  .sun-bar { height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--sun-a), #fbe6b0 45%, var(--sun-b) 82%, var(--sun-c)); }
+  .sun-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  /* Reel */
+  .reel { display: grid; gap: clamp(28px, 4vw, 44px) 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .clip { display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .clip p { font-size: 15px; }
+  .clip.small { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 520px) { .clip.small { grid-template-columns: 1fr; } }
+  .clip.small .film { max-width: 320px; }
+
+  /* Outputs */
+  .three { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .out { border-top: 2px solid var(--ink); padding-top: 16px; display: grid; gap: 8px; align-content: start; }
+  .out p { font-size: 15px; }
+
+  /* Controls grid */
+  .controls { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .ctl { background: var(--panel); padding: 22px 22px 24px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .ctl p { font-size: 15px; }
+  .ctl .spec { margin-top: 4px; }
+
+  /* Production band */
+  .band { display: grid; gap: 32px; }
+  @media (min-width: 900px) { .band { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+  .num { display: grid; gap: 4px; }
+  .num strong { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 4.6vw, 52px); line-height: 1; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .num span { font-size: 14.5px; color: var(--ink-2); }
+  pre.cmd { margin: 0; background: var(--film); color: #d9e2e0; border-radius: 14px; padding: 20px 22px; font-family: var(--mono); font-size: 12.5px; line-height: 1.75; overflow-x: auto; white-space: pre; min-width: 0; }
+  pre.cmd .c { color: #7f8c8a; }
+  pre.cmd .k { color: #8fd3cb; }
+
+  /* My work */
+  .work { list-style: none; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+  .work li { display: grid; gap: 8px; align-content: start; padding: 20px 22px 22px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px; min-width: 0; }
+  .work p { font-size: 15px; }
+  .work a { font-family: var(--mono); font-size: 12px; text-decoration: none; }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .chip { padding: 5px 11px; border-radius: 99px; background: var(--accent-soft); color: var(--ink); font-family: var(--mono); font-size: 12px; }
+  /* Pipeline: the real order of a render, left to right, with headless driving every step */
+  .flow { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); counter-reset: none; }
+  .step { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .step h3 { font-size: 16px; }
+  .step p { font-size: 14px; line-height: 1.5; }
+  .step .spec { font-size: 11.5px; }
+  .step.out-step { border-color: var(--accent); }
+  .driver { margin-top: 10px; border: 1.5px dashed var(--accent); border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+  .driver strong { font-family: var(--display); font-weight: 600; color: var(--accent); }
+  .driver span { font-size: 14px; color: var(--ink-2); }
+
+  /* Stills */
+  .gal { display: grid; gap: 40px; }
+  .gal-block { display: grid; gap: 14px; }
+  .rooms { display: grid; gap: 10px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rooms figure { position: relative; border-radius: 10px; overflow: hidden; background: var(--film); aspect-ratio: 16 / 9; grid-column: span 2; }
+  .rooms figure:nth-child(-n+2) { grid-column: span 3; }
+  .rooms img, .row img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 640px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rooms figure, .rooms figure:nth-child(-n+2) { grid-column: span 1; } .rooms figure:first-child { grid-column: span 2; } }
+  .row { display: grid; gap: 10px; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .row figure { display: grid; gap: 6px; min-width: 0; }
+  .row .pic { border-radius: 10px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--film); }
+  @media (max-width: 640px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .gal-note { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; }
+
+  /* Skills band: the first thing a recruiter reads after the title */
+  .skills { display: grid; gap: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 3vw, 32px); }
+  @media (min-width: 900px) { .skills { grid-template-columns: 1fr 1.3fr; } }
+  .skills .stack { margin-top: 0; }
+  .skills .chip { font-size: 13.5px; padding: 7px 13px; }
+  .know { list-style: none; padding: 0; margin: 0; display: grid; border-top: 1px solid var(--line); }
+  .know li { border-bottom: 1px solid var(--line); }
+  .know a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; color: var(--ink); text-decoration: none; font-size: 15px; }
+  .know a span { font-family: var(--mono); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+  .know a:hover { color: var(--accent); }
+
+  /* App tour: one screen recording per step, placeholders until the recordings exist */
+  .tour { display: grid; gap: 28px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .slot { aspect-ratio: 16 / 9; border-radius: 12px; border: 1.5px dashed var(--ink-3); display: grid; place-content: center; gap: 4px; text-align: center; background: var(--panel); color: var(--ink-3); font-family: var(--mono); font-size: 12px; padding: 12px; }
+  .slot strong { font-family: var(--display); font-size: 15px; color: var(--ink-2); font-weight: 600; }
+  .tour figure { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .tour p { font-size: 15px; }
+  .draft-note { margin-top: 4px; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); font-size: 14px; max-width: none; }
+
+  footer { padding-block: 40px 56px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer p { font-size: 14px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <span class="name">Darina Helart</span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#skills">Skills</a><a href="#work">My work</a><a href="#uses">Uses</a><a href="#app">Application</a><a href="#reel">Reel</a><a href="#gallery">Stills</a><a href="#controls">Controls</a><a href="#headless">Headless</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-grid">
+      <div style="display:grid;gap:20px">
+        <span class="kicker">Project case study · Physicl</span>
+        <h1>Packshooter, an image-creation tool for sales, retail and robot training.</h1>
+      </div>
+      <div style="display:grid;gap:20px">
+        <p class="lede">Built on a 3D engine, it helps teams create images: from one 3D product it makes the packshots, room scenes and videos that sell it, and the labelled images that train robots. Built at Physicl by a team of three developers over six years; I worked on it from the first version to the last.</p>
+        <dl class="facts">
+          <div><dt>Period</dt><dd>Jul 2020 to Nov 2026</dd></div>
+          <div><dt>Team</dt><dd>3 developers</dd></div>
+          <div><dt>Versions</dt><dd>3, the final one shown here</dd></div>
+          <div><dt>Stack</dt><dd>Unity, C#, Blender Cycles</dd></div>
+        </dl>
+      </div>
+    </div>
+    <figure class="film r169">
+      <video src="video/interp-daylight-kitchen.mp4" poster="video/interp-daylight-kitchen.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A camera glides between two viewpoints of a kitchen while the daylight moves from morning to evening"></video>
+      <figcaption class="tag">Camera interpolation + daylight · 153 frames</figcaption>
+    </figure>
+  </div>
+
+  <section id="skills" aria-labelledby="skills-title" style="border-top:0;padding-top:0">
+    <div class="skills">
+      <div style="display:grid;gap:16px;align-content:start">
+        <span class="kicker">Skills on this project</span>
+        <h2 id="skills-title" style="font-size:clamp(24px,2.8vw,32px)">What I used, and where to see it.</h2>
+        <div class="stack" aria-label="Tools">
+          <span class="chip">Unity 2022.3</span><span class="chip">C#</span><span class="chip">HLSL shaders</span><span class="chip">Blender Cycles</span><span class="chip">Python</span><span class="chip">Git</span><span class="chip">ffmpeg</span><span class="chip">MVC architecture</span><span class="chip">Command line and batch</span><span class="chip">JSON formats</span>
+        </div>
+      </div>
+      <ul class="know">
+        <li><a href="#reel">Real-time 3D scenes, cameras and animation <span>Reel</span></a></li>
+        <li><a href="#gallery">Render passes for computer vision <span>Stills</span></a></li>
+        <li><a href="#app">A production tool used by non-developers <span>Application</span></a></li>
+        <li><a href="#headless">Automation: headless runs, presets, overnight campaigns <span>Headless</span></a></li>
+        <li><a href="#work">Six years and three versions, in a team of three <span>My work</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <span class="kicker">My work</span>
+      <h2 id="work-title">The parts I designed and wrote.</h2>
+      <p>I worked on every version of Packshooter since 2020; each one improved on the last, and this page shows the final one. These are the parts I owned, each with where to see it below.</p>
+    </div>
+    <ul class="work">
+      <li><h3>Layer passes</h3><p>The render passes used as training data: segmentation, depth, normals, outlines, unwrapped position maps, and their naming shared with the Blender pipeline.</p><a href="#gallery">See the passes →</a></li>
+      <li><h3>Camera animation</h3><p>Auto amplitude for travelling, panoramic and zoom, using the room's colliders and the framing; auto timing that picks the frame count; interpolation between free cameras.</p><a href="#reel">See the reel →</a></li>
+      <li><h3>Robot trajectories</h3><p>Camera carried by a robot along a planner's JSON path, raw or retimed, with several trajectories per request and smoothed turns.</p><a href="#reel">See the robot's-eye view →</a></li>
+      <li><h3>Product animation</h3><p>Tracks per location, chained in sequence with intervals counted in frames.</p><a href="#reel">See the room furnish itself →</a></li>
+      <li><h3>Orders and batch</h3><p>The order view and export to the renderer, combinations by location, the Blender processor choice, and batches that keep going when one template fails.</p><a href="#controls">See the controls →</a></li>
+      <li><h3>Headless and presets</h3><p>Command line arguments for each new feature, preset save and replay, the campaign generator and its reports, and the user documentation.</p><a href="#headless">See a command →</a></li>
+    </ul>
+  </section>
+
+  <section id="uses" aria-labelledby="uses-title">
+    <div class="section-head">
+      <span class="kicker">What it is for</span>
+      <h2 id="uses-title">One 3D product, three kinds of customer.</h2>
+      <p>The product arrives as a 3D file. Packshooter places it, lights it, frames it and sends the scene to Blender for the final render, with no photo shoot.</p>
+    </div>
+    <div class="three">
+      <div class="out">
+        <h3>Sales and e-commerce</h3>
+        <p>Product pages and catalogues: packshots on a white background, a plain colour or an image, with a shadow and dimension lines, and 360° spins.</p>
+        <p class="spec">White background · spinner · dimensions</p>
+      </div>
+      <div class="out">
+        <h3>Merchandising and mass retail</h3>
+        <p>The product shown in context: placed in furnished rooms or in the client's own scene, declined in combinations, filmed in daylight from morning to evening.</p>
+        <p class="spec">Room templates · client scenes · combinations · daylight</p>
+      </div>
+      <div class="out">
+        <h3>Robot training</h3>
+        <p>Synthetic images with their ground truth per pixel: depth, normals, object and material masks, filmed from a robot's path at the dataset's resolution.</p>
+        <p class="spec">28 layer passes · robot trajectories</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="app" aria-labelledby="app-title">
+    <div class="section-head">
+      <span class="kicker">The application</span>
+      <h2 id="app-title">How a shot is made, step by step.</h2>
+      <p>Unity builds and previews the scene in real time; Blender renders the final frames. Each step below is a short screen recording of the interface.</p>
+      <p class="draft-note">Draft: the six recordings are still to be made. Each frame below marks where one goes.</p>
+    </div>
+    <div class="tour">
+      <figure><div class="slot"><strong>1 · Load the product</strong>screen recording to come</div><figcaption><p>A 3D file loaded at runtime, from a URL or a disk.</p></figcaption></figure>
+      <figure><div class="slot"><strong>2 · Place it</strong>screen recording to come</div><figcaption><p>White studio, furnished room template, or the client's own scene.</p></figcaption></figure>
+      <figure><div class="slot"><strong>3 · Light it</strong>screen recording to come</div><figcaption><p>Light rigs, an HDRI, or a real sun set by place, date and hour.</p></figcaption></figure>
+      <figure><div class="slot"><strong>4 · Frame it</strong>screen recording to come</div><figcaption><p>Cameras, lens in millimetres, margins, resolution.</p></figcaption></figure>
+      <figure><div class="slot"><strong>5 · Animate and save</strong>screen recording to come</div><figcaption><p>Camera moves and product tracks, saved in a preset that replays the shot.</p></figcaption></figure>
+      <figure><div class="slot"><strong>6 · Render</strong>screen recording to come</div><figcaption><p>The order goes to Blender Cycles: images, videos and layer passes.</p></figcaption></figure>
+    </div>
+    <div class="driver"><strong>Headless</strong><span>Every step can also run from the command line, with no screen: one command per shot, a campaign per night.</span></div>
+  </section>
+
+  <section id="reel" aria-labelledby="reel-title">
+    <div class="section-head">
+      <span class="kicker">Reel · rendered in Packshooter, 1920 × 1080, 25 fps</span>
+      <h2 id="reel-title">Camera, light and products move in the same shot.</h2>
+      <p>The clips come from headless campaigns run unattended overnight. The captions give the settings each command used, taken from the campaign files.</p>
+      <div class="sun" aria-label="Daylight range used in three of the clips: June in Paris, from 08:00 to 20:00">
+        <span class="spec">Daylight in three clips: Paris, June, sun computed from 08:00 to 20:00</span>
+        <div class="sun-bar"></div>
+        <div class="sun-scale"><span>08:00</span><span>11:00</span><span>14:00</span><span>17:00</span><span>20:00</span></div>
+      </div>
+    </div>
+    <div class="reel">
+      <figure class="clip">
+        <div class="film r169"><video src="video/product-anim.mp4" poster="video/product-anim.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A sunlit living room fills with decor, a desk and a chair while the camera moves along the wall"></video><span class="tag">Product animation + camera</span></div>
+        <figcaption><h3>The room furnishes itself as the camera moves</h3><p>Decor, a desk, a chair and a plant arrive one after another at their locations while the camera travels along the wall.</p><p class="spec">Product tracks · sequential · 150 frames · 6 s</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="film r169"><video src="video/pano-daylight-kitchen.mp4" poster="video/pano-daylight-kitchen.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A wide pan across a kitchen as the light fades from day to night"></video><span class="tag">Panoramic + daylight</span></div>
+        <figcaption><h3>A day in one pan</h3><p>A 180° pan from the room's second camera, while the sun crosses from morning to night.</p><p class="spec">Panoramic 180° · second camera · daylight 08:00 → 20:00 · 350 frames</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="film r169"><video src="video/combinations-livingroom-slow.mp4" poster="video/combinations-livingroom.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Decor items in a living room disappear and are replaced by other items"></video><span class="tag">Combinations</span></div>
+        <figcaption><h3>The room restyles itself</h3><p>Each decor item pops out and the next combination pops in at the same location. One scene gives as many variants as there are product combinations.</p><p class="spec">Product tracks · pop out 20 fr · pop in 14 fr · 100 frames · shown at half speed</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="film r169"><video src="video/travel-daylight-bedroom.mp4" poster="video/travel-daylight-bedroom.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A lateral camera move along a bedroom as the daylight changes"></video><span class="tag">Travelling + daylight</span></div>
+        <figcaption><h3>A lateral move that stops before the wall</h3><p>The travelling finds its own amplitude from the room's colliders, then the sun moves across the twelve hours.</p><p class="spec">Lateral travelling · auto amplitude · daylight 08:00 → 20:00 · 350 frames</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="film r169"><video src="video/passes-grid.mp4" poster="video/passes-grid.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Four synchronised views of the same kitchen shot: colour, surface normals, depth and UV coordinates"></video><span class="tag">Layer passes</span></div>
+        <figcaption><h3>The same shot, as data</h3><p>The opening shot with three of its passes, frame for frame: colour, world normals, relative depth and UVW.</p><p class="spec">beauty · normal_world_gl_linear · depth_relative · uvw</p></figcaption>
+      </figure>
+      <div class="clip" style="gap:28px">
+        <figure class="clip small">
+          <div class="film r11"><video src="video/spin360-whitebackground.mp4" poster="video/spin360-whitebackground.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A floor lamp turning a full circle on a light grey background"></video></div>
+          <figcaption style="display:grid;gap:8px"><h3>White background spinner</h3><p>A full 360° turn in fixed shots, the camera always aimed at the product's centre of gravity.</p><p class="spec">Spin 360 · 100 frames</p></figcaption>
+        </figure>
+        <figure class="clip small">
+          <div class="film r11"><video src="video/robot-trajectory.mp4" poster="video/robot-trajectory.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A low camera moving through a bedroom along a robot's planned path"></video></div>
+          <figcaption style="display:grid;gap:8px"><h3>Robot's-eye view</h3><p>The camera rides a robot along a planner's trajectory, at robot height and at the dataset's 224 px resolution.</p><p class="spec">Trajectory JSON · 1 of 3 paths · 870 frames</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" aria-labelledby="gallery-title">
+    <div class="section-head">
+      <span class="kicker">Stills</span>
+      <h2 id="gallery-title">One setup, many rooms, many products.</h2>
+      <p>The frames below come from the same campaign as the reel, picked at the middle of each sequence.</p>
+    </div>
+    <div class="gal">
+      <div class="gal-block">
+        <div class="rooms">
+          <figure><img src="img/room-kitchen.jpg" alt="A kitchen with a marble island and wooden cabinets" loading="lazy"></figure>
+          <figure><img src="img/room-bedroom.jpg" alt="A bedroom with a green velvet headboard and pink bedding" loading="lazy"></figure>
+          <figure><img src="img/room-bathroom.jpg" alt="A bathroom with two oval mirrors and brass taps" loading="lazy"></figure>
+          <figure><img src="img/room-dressing.jpg" alt="A dressing room with a grey daybed by a tall window" loading="lazy"></figure>
+          <figure><img src="img/room-livingroom.jpg" alt="A living room wall with framed prints" loading="lazy"></figure>
+        </div>
+        <div class="gal-note"><h3>Five furnished templates, one command</h3><span class="spec">I1 · camera interpolation · kitchen, bedroom, bathroom, dressing, living room</span></div>
+      </div>
+      <div class="gal-block">
+        <div class="row" style="--n:3">
+          <figure><div class="pic"><img src="img/wb-sol.jpg" alt="A black floor lamp standing on a light grey studio floor" loading="lazy"></div><span class="spec">Floor · floor lamp</span></figure>
+          <figure><div class="pic"><img src="img/wb-mur.jpg" alt="A wall lamp with a fabric shade mounted on the studio wall" loading="lazy"></div><span class="spec">Wall · wall lamp</span></figure>
+          <figure><div class="pic"><img src="img/wb-plaf.jpg" alt="A brass chandelier hanging from the studio ceiling" loading="lazy"></div><span class="spec">Ceiling · pendant</span></figure>
+        </div>
+        <div class="gal-note"><h3>White background, placed by contact surface</h3><span class="spec">The product snaps to the floor, the wall or the ceiling of the studio</span></div>
+      </div>
+      <div class="gal-block">
+        <div class="row" style="--n:5">
+          <figure><div class="pic"><img src="img/pass-beauty.jpg" alt="The floor lamp, final colour render" loading="lazy"></div><span class="spec">beauty</span></figure>
+          <figure><div class="pic"><img src="img/pass-material_index.jpg" alt="The floor lamp with each material in a flat colour" loading="lazy"></div><span class="spec">material_index</span></figure>
+          <figure><div class="pic"><img src="img/pass-depth_relative.jpg" alt="The floor lamp as a greyscale depth map" loading="lazy"></div><span class="spec">depth_relative</span></figure>
+          <figure><div class="pic"><img src="img/pass-normal_world_dx_linear.jpg" alt="The floor lamp coloured by surface direction" loading="lazy"></div><span class="spec">normal_world_dx</span></figure>
+          <figure><div class="pic"><img src="img/pass-trimap.jpg" alt="The floor lamp as a white silhouette mask" loading="lazy"></div><span class="spec">trimap</span></figure>
+        </div>
+        <div class="gal-note"><h3>The same frame, five ways</h3><span class="spec">W4 · lateral travelling · frame 51 of 100</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls" aria-labelledby="controls-title">
+    <div class="section-head">
+      <span class="kicker">Controls</span>
+      <h2 id="controls-title">Everything a photographer sets, set in numbers.</h2>
+      <p>Each control works in the interface and from the command line, and saves into a preset that replays the shot exactly.</p>
+    </div>
+    <div class="controls">
+      <div class="ctl"><h3>Lights</h3><p>Light rigs chosen by code with their intensity, or an HDRI environment with its rotation, which can follow the camera.</p><p class="spec">--lightCode · --lightIntensity · --hdriRotation</p></div>
+      <div class="ctl"><h3>Daylight</h3><p>A real sun computed from place, date, hour and orientation, with sky intensity. It can be animated from a start state to an end state with easing.</p><p class="spec">latitude · longitude · month · hour · orientation</p></div>
+      <div class="ctl"><h3>Cameras and lenses</h3><p>Several cameras per room. Physical lenses in millimetres, and zoom animated by focal length.</p><p class="spec">--cameraCode · zoom by lens, 30 mm</p></div>
+      <div class="ctl"><h3>Framing and resolution</h3><p>Output size to the pixel, aspect ratio, and margins that keep the product framed the same way across a catalogue.</p><p class="spec">2048 × 1536 · ratio 4:3 · margins in %</p></div>
+      <div class="ctl"><h3>White background</h3><p>Background colour or image, a shadow catcher under the product, and dimension lines drawn on it.</p><p class="spec">--backgroundColor · --backgroundImageURL · --showShadow</p></div>
+      <div class="ctl"><h3>Camera moves</h3><p>Spinner, travelling, panoramic, zoom by lens, interpolation between two cameras, and robot trajectories. The auto amplitude and auto timing settle themselves.</p><p class="spec">7 animation modes · easings</p></div>
+      <div class="ctl"><h3>Product animation</h3><p>Tracks per location: pop in, pop out, slide or rotation, chained in sequence or played together.</p><p class="spec">sequential · interval in frames</p></div>
+      <div class="ctl"><h3>Combinations</h3><p>Products permuted across the locations of a scene, and every SKU sent through every room template in one batch.</p><p class="spec">SKU list JSON × templates</p></div>
+      <div class="ctl"><h3>Client scenes</h3><p>Besides the built-in templates, a client's own furnished scene can be loaded and rendered with the same tools.</p><p class="spec">--meaFolder</p></div>
+    </div>
+  </section>
+
+  <section id="headless" aria-labelledby="headless-title">
+    <div class="band">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">Headless</span>
+        <h2 id="headless-title">The whole engine runs from one command line.</h2>
+        <p>Packshooter starts without a screen, applies a preset, loads the product and the room, builds the animation and sends the order to Blender. A campaign is a list of commands run overnight.</p>
+        <p>The reel above is one such campaign: 16 room scenarios across 5 rooms, white background sequences and robot paths, launched from a single script.</p>
+        <div class="nums" style="margin-top:12px">
+          <div class="num"><strong>232</strong><span>documented arguments</span></div>
+          <div class="num"><strong>28</strong><span>layer passes</span></div>
+          <div class="num"><strong>7</strong><span>camera animation modes</span></div>
+          <div class="num"><strong>5</strong><span>rooms per room scenario</span></div>
+        </div>
+      </div>
+      <pre class="cmd" aria-label="Example headless command"><span class="c">:: F2, interpolation with daylight, every room template</span>
+Packshooter.exe -batchmode
+  <span class="k">--meaTemplateBatch</span> --skuListFile=MultipleSkuLocations_FINAL.json
+  <span class="k">--animationMode</span>=Interpolation
+  --animationInterpPosition=true --animationInterpFocal=true
+  <span class="k">--animationDaylightStartHour</span>=8  --animationDaylightStartMonth=6
+  <span class="k">--animationDaylightEndHour</span>=20   --animationDaylightEndMonth=6
+  --animationDaylightStartLatitude=48.8566 --animationDaylightStartLongitude=2.3522
+  <span class="k">--animationTiming</span>=Auto --animationTimingMaxFrames=350
+  --animationEase=EaseInOut --animationFrameRate=25
+  --animationSequenceName=F2</pre>
+    </div>
+  </section>
+
+  <footer>
+    <p>Darina Helart · Packshooter case study</p>
+    <p>Renders from the October 2026 campaign</p>
+  </footer>
+</div>
+
+<script>
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.setAttribute('controls', ''); });
+    }
+  } catch (e) {}
+</script>
+</body>
+</html>
